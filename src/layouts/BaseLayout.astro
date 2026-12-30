@@ -1,0 +1,37 @@
+---
+import "../styles/global.css";
+import "@fontsource-variable/outfit";
+import "@fontsource-variable/inter";
+import "@fontsource-variable/jetbrains-mono";
+import Header from "../components/Header.astro";
+
+interface Props {
+    title: string;
+    description?: string;
+}
+
+const {
+    title,
+    description = "Independent software and game development."
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="description" content={description} />
+        <meta name="theme-color" content="#22222C" />
+
+        <title>{title} | Feral Coding</title>
+    </head>
+
+    <body>
+        <Header />
+        
+        <main id="main-content">
+            <slot />
+        </main>
+    </body>
+</html>

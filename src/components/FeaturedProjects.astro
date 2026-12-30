@@ -1,0 +1,49 @@
+---
+import ProjectCard from "./ProjectCard.astro";
+---
+
+<section class="featured-projects" aria-labelledby="featured-title">
+    <h2 id="featured-title">Featured Projects</h2>
+
+    <div class="project-grid">
+
+        <ProjectCard
+            title="Shelfy"
+            category="Android App"
+            description="A customizable inventory management app that makes keeping track of your stuff a little easier."
+        />
+
+        <ProjectCard
+            title="Dungeon Crawler"
+            category="Game Development"
+            description="A first-person dungeon adventure featuring puzzles, magical abilities, and a final boss battle."
+        />
+
+    </div>
+</section>
+
+<style>
+    .featured-projects {
+        max-width: var(--container-max-width);
+        margin-inline: auto;
+        padding: var(--space-3xl) var(--space-lg);
+    }
+
+    h2 {
+        margin: 0 0 var(--space-xl);
+        font-size: clamp(2rem, 4vw, 3rem);
+        letter-spacing: -0.025em;
+    }
+
+    .project-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--space-lg);
+    }
+
+    @media (max-width: 48rem) {
+        .project-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>

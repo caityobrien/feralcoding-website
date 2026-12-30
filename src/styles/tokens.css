@@ -1,0 +1,47 @@
+:root{
+    /* brand colors */
+    --color-primary: #A493FA;
+    --color-secondary: #FF875F;
+
+    /* surfaces */
+    --color-background: #22222C;
+    --color-surface: #2E2E3A;
+    --color-border: #36343F;
+
+    /* Text */
+    --color-text-primary: #F5F2F8;
+    --color-text-secondary: #ADABB9;
+
+    /* Brand gradient */
+    --gradient-brand: linear-gradient(
+        135deg,
+        var(--color-primary),
+        var(--color-secondary)
+    );
+
+    /* Typography */
+    --font-heading: "Outfit Variable", sans-serif;
+    --font-body: "Inter Variable", sans-serif;
+    --font-code: "JetBrains Mono Variable", monospace;
+
+    /* Spacing */
+    --space-xs: 4px;
+    --space-sm: 8px;
+    --space-md: 16px;
+    --space-lg: 24px;
+    --space-xl: 32px;
+    --space-2xl: 48px;
+    --space-3xl: 64px;
+
+    /* Border radius */
+    --radius-sm: 6px;
+    --radius-md: 12px;
+    --radius-lg: 20px;
+
+    /* Transitions */
+    --transition-fast: 150ms ease;
+    --transition-normal: 300ms ease-in-out;
+
+    /* Layout */
+    --container-max-width: 1200px;
+}

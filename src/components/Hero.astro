@@ -1,0 +1,101 @@
+<section class="hero" aria-labelledby="hero-title">
+    <p class="eyebrow">
+        <span aria-hidden="true">&gt;_</span>
+        Independent software studio
+    </p>
+
+    <h1 id="hero-title">
+        Thoughtfully built.
+        <span class="accent">Slightly feral.</span>
+    </h1>
+
+    <p class="intro">
+        Building useful apps, imaginative games, and digital experiences
+        with a little less convention.
+    </p>
+</section>
+
+<style>
+    .hero {
+        position: relative;
+        isolation: isolate;
+        display: grid;
+        justify-items: center;
+        align-content: center;
+        min-height: min(82svh, 52rem);
+        padding: var(--space-3xl) var(--space-md);
+        text-align: center;
+    }
+
+    /* Fade the dot grid at the edges so it blends into the page. */
+    .hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background:
+            radial-gradient(circle, var(--color-primary) 1px, transparent 1.3px) center / 24px 24px,
+            radial-gradient(ellipse at 30% 45%, color-mix(in srgb, var(--color-primary) 38%, transparent), transparent 55%),
+            radial-gradient(ellipse at 75% 60%, color-mix(in srgb, var(--color-secondary) 26%, transparent), transparent 50%);
+        opacity: 0.18;
+        mask-image: radial-gradient(ellipse, black 10%, transparent 72%);
+    }
+
+    .eyebrow {
+        display: flex;
+        align-items: center;
+        gap: var(--space-sm);
+        margin: 0 0 var(--space-lg);
+        color: var(--color-primary);
+        font-family: var(--font-code);
+        font-size: clamp(0.6875rem, 1vw, 0.8125rem);
+        font-weight: 500;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+    }
+
+    .eyebrow span {
+        color: var(--color-secondary);
+        font-size: 1.25em;
+        letter-spacing: 0;
+    }
+
+    h1 {
+        margin: 0;
+        font-size: clamp(2rem, 10.5vw, 6.5rem);
+        line-height: 1.08;
+        letter-spacing: -0.035em;
+    }
+
+    .accent {
+        display: block;
+        width: fit-content;
+        margin-inline: auto;
+        /* Extend the gradient below the line box for Outfit's g and y. */
+        padding-bottom: 0.1em;
+        margin-bottom: -0.1em;
+        color: var(--color-primary);
+    }
+
+    @supports (background-clip: text) {
+        .accent {
+            background: var(--gradient-brand);
+            background-clip: text;
+            color: transparent;
+        }
+    }
+
+    .intro {
+        max-width: 50ch;
+        margin: clamp(var(--space-lg), 4vw, var(--space-2xl)) 0 0;
+        color: var(--color-text-secondary);
+        font-size: clamp(1rem, 1.6vw, 1.25rem);
+        text-wrap: balance;
+    }
+
+    @media (max-width: 44rem) {
+        .hero {
+            min-height: 65svh;
+        }
+    }
+</style>
