@@ -1,0 +1,86 @@
+---
+const logoPath = `
+    M 432 361
+    H 378
+    C 366 361 362 349 370 341
+    L 412 298
+    Q 427 283 448 283
+    H 712
+    C 724 283 728 294 720 302
+    L 677 345
+    Q 662 362 640 362
+    H 507
+    C 487 362 471 376 471 397
+    V 421
+    Q 471 435 461 445
+    L 409 496
+    C 401 504 406 514 417 514
+    H 442
+    Q 462 514 462 534
+    V 581
+    C 462 594 472 603 485 603
+    H 511
+    C 524 603 534 593 534 580
+    V 536
+    C 534 524 543 514 557 514
+    H 587
+    Q 604 514 616 502
+    L 655 463
+    C 663 455 658 441 646 441
+    H 550
+    Q 534 441 534 426
+    V 418
+`;
+---
+
+<svg
+    class="logo"
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="350 268 390 350"
+    width="40"
+    height="36"
+    fill="none"
+    stroke-width="14"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+>
+    <defs>
+        <linearGradient
+            id="feral-gradient"
+            x1="0%"
+            y1="100%"
+            x2="100%"
+            y2="0%"
+        >
+            <stop offset="0%" stop-color="var(--color-primary)" />
+            <stop offset="100%" stop-color="var(--color-secondary)" />
+        </linearGradient>
+    </defs>
+
+    <!-- Solid logo -->
+    <path
+        d={logoPath}
+        stroke="var(--color-primary)"
+    />
+
+    <!-- Gradient overlay -->
+    <path
+        class="gradient-overlay"
+        d={logoPath}
+        stroke="url(#feral-gradient)"
+    />
+</svg>
+
+<style>
+    .gradient-overlay {
+        opacity: var(--logo-opacity, 0);
+        transition: opacity var(--transition-normal);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .gradient-overlay {
+            transition: none;
+        }
+    }
+</style>

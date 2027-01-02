@@ -9,12 +9,14 @@ const navLinks = [
 ];
 
 const currentPath = Astro.url.pathname;
+import Logo from "./Logo.astro";
 ---
 
 <header class="site-header">
     <div class="header-container">
 
         <a href="/" class="brand" aria-label="Feral Coding home">
+            <Logo />
             feral coding.
         </a>
 
@@ -100,9 +102,14 @@ const currentPath = Astro.url.pathname;
         font-weight: 500;
         color: var(--color-primary);
         transition: color var(--transition-normal);
+        display: inline-flex;
+        align-items: center;
+        gap: var(--space-sm);
     }
 
-    .brand:hover {
+    .brand:hover,
+    .brand:focus-visible {
+        --logo-opacity: 1;
         color: var(--color-secondary);
     }
 
